@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order History</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+  <div class="max-w-7xl mx-auto px-4 py-10">
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <h1 class="text-3xl font-bold">Order History</h1>
+        <p class="text-gray-500 mt-1">Review your completed orders and item descriptions.</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="/home" class="text-purple-600 hover:underline">Continue Shopping</a>
+        <a href="/cart" class="px-4 py-2 bg-purple-600 text-white rounded-full">View Cart</a>
+      </div>
+    </div>
+
+    <div th:if="${success}" class="mb-8 rounded-2xl bg-emerald-50 border border-emerald-200 p-5 text-emerald-700">
+      ✅ Order placed successfully! Your order history is updated.
+    </div>
+
+    <div th:if="${orders.empty}" class="rounded-2xl bg-white shadow p-8 text-center">
+      <h2 class="text-xl font-semibold">No orders yet</h2>
+      <p class="text-gray-500 mt-2">Start shopping now and confirm your first order.</p>
+    </div>
+
+    <div class="space-y-8" th:each="order : ${orders}">
+      <div class="rounded-3xl bg-white shadow p-6">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <p class="text-sm text-gray-500">Order #<span th:text="${order.id}"></span></p>
+            <p class="text-lg font-semibold">Placed on <span th:text="${#temporals.format(order.createdAt,'dd MMM yyyy HH:mm')}"></span></p>
+          </div>
+          <div class="text-right">
+            <p class="text-gray-500">Total</p>
+            <p class="text-2xl font-bold text-purple-600">₹<span th:text="${order.total}"></span></p>
+          </div>
+        </div>
+
+        <div class="mt-6 overflow-x-auto">
+          <table class="w-full text-left text-sm text-gray-600">
+            <thead class="border-b border-gray-200">
+              <tr>
+                <th class="py-3">Item</th>
+                <th class="py-3">Price</th>
+                <th class="py-3">Qty</th>
+                <th class="py-3">Subtotal</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr th:each="item : ${order.items}" class="border-b border-gray-100">
+                <td class="py-4">
+                  <div class="font-medium" th:text="${item.productName}"></div>
+                  <div class="text-xs text-gray-400" th:text="${item.productId}"></div>
+                </td>
+                <td class="py-4">₹<span th:text="${item.price}"></span></td>
+                <td class="py-4" th:text="${item.quantity}"></td>
+                <td class="py-4">₹<span th:text="${item.total}"></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

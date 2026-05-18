@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.tailwindcss.com"></script>
+<title>Deals - MyShop</title>
+</head>
+
+<body class="bg-gray-100">
+
+<nav class="fixed w-full z-50 backdrop-blur-lg bg-white/80 shadow-sm border-b">
+  <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+    <a href="/home" class="text-2xl font-bold text-purple-700">MyShop</a>
+
+    <div class="hidden md:flex items-center gap-6 text-sm text-gray-700">
+      <a href="/home" class="hover:text-purple-600">Home</a>
+      <a href="/deals" class="hover:text-purple-600">Deals</a>
+      <a href="/cart" class="hover:text-purple-600">Cart (<span th:text="${cartCount}">0</span>)</a>
+      <a href="/orders" class="hover:text-purple-600">Orders</a>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <span th:if="${currentUser != null}" class="text-sm text-gray-700">Hello, <strong th:text="${currentUser.username}"></strong></span>
+      <a th:if="${currentUser == null}" href="/login" class="px-4 py-2 bg-purple-600 text-white rounded-full">Login</a>
+      <a th:if="${currentUser != null}" href="/logout" class="px-4 py-2 bg-gray-100 text-gray-800 rounded-full">Logout</a>
+    </div>
+  </div>
+</nav>
+
+<section class="pt-24 pb-16">
+  <div class="max-w-7xl mx-auto px-4">
+    <h1 class="text-3xl font-bold text-center mb-8">Deals</h1>
+    <div class="grid grid-cols-5 gap-6">
+      <div th:each="deal : ${deals}" class="bg-white rounded-lg shadow-md overflow-hidden">
+        <img th:src="${deal.image != null ? deal.image : '/images/default-product.jpg'}" alt="Product Image" class="w-full h-48 object-cover">
+        <div class="p-4">
+          <h3 class="text-lg font-semibold mb-2" th:text="${deal.name}">Product Name</h3>
+          <p class="text-gray-600 mb-2" th:text="${deal.description}">Product description</p>
+          <div class="flex items-center justify-between">
+            <span class="text-xl font-bold text-purple-600" th:text="'$' + ${deal.price}">Price</span>
+            <a th:href="'/products/' + ${deal.id}" class="px-4 py-2 bg-purple-600 text-white rounded-full hover:bg-purple-700">View Details</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-purple-900 to-black min-h-screen flex items-center justify-center px-4">
+  <div class="w-full max-w-md bg-white/10 backdrop-blur-xl border border-white/10 rounded-3xl p-8 shadow-2xl">
+    <div class="mb-8 text-center">
+      <h2 class="text-4xl font-bold text-white">Welcome Back</h2>
+      <p class="text-slate-300 mt-2">Login to continue shopping with MyShop.</p>
+    </div>
+
+    <form action="/login" method="post" class="space-y-5">
+      <input name="username" type="text" placeholder="Username"
+        class="w-full rounded-3xl border border-white/20 bg-slate-950/70 px-5 py-3 text-white outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-500/20" />
+
+      <div class="relative">
+        <input id="password" name="password" type="password" placeholder="Password"
+          class="w-full rounded-3xl border border-white/20 bg-slate-950/70 px-5 py-3 text-white outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-500/20" />
+        <button type="button" onclick="togglePassword()" class="absolute right-4 top-3 text-slate-400">👁</button>
+      </div>
+
+      <div class="flex items-center justify-between text-sm text-slate-300">
+        <label class="flex items-center gap-2">
+          <input type="checkbox" class="h-4 w-4 rounded border-slate-500 bg-slate-950/70 text-purple-500" />
+          Remember me
+        </label>
+        <a href="/forgot-password" class="text-purple-300 hover:text-purple-100">Forgot?</a>
+      </div>
+
+    <div>
+        <p th:if="${success != null}" th:text="${success}" class="text-sm text-emerald-300"></p>
+        <p th:if="${error != null}" th:text="${error}" class="text-sm text-rose-300"></p>
+      </div>
+
+      <button type="submit" class="w-full rounded-3xl bg-gradient-to-r from-purple-600 to-pink-500 py-3 text-white font-semibold shadow-lg shadow-purple-500/20 hover:scale-[1.01] transition">Login</button>
+    </form>
+
+    <p class="mt-6 text-center text-slate-300">Don’t have an account? <a href="/register" class="text-purple-300 hover:underline">Sign Up</a></p>
+  </div>
+
+  <script>
+    function togglePassword() {
+      const input = document.getElementById('password');
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+  </script>
+</body>
+</html>

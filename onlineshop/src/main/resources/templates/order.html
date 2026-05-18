@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | MyShop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 min-h-screen">
+  <div class="max-w-6xl mx-auto px-4 py-10">
+    <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between mb-8">
+      <div>
+        <h1 class="text-4xl font-bold">Checkout</h1>
+        <p class="text-gray-500">Confirm your order and complete the purchase.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="/cart" class="rounded-full border border-purple-600 px-5 py-3 text-purple-600">Back to Cart</a>
+        <a href="/home" class="rounded-full bg-purple-600 px-5 py-3 text-white">Continue Shopping</a>
+      </div>
+    </div>
+
+    <div th:if="${cartItems.empty}" class="rounded-3xl bg-white p-10 text-center shadow">
+      <p class="text-2xl font-semibold">Your cart is empty.</p>
+      <p class="text-gray-500 mt-2">Add items before confirming the order.</p>
+    </div>
+
+    <div th:if="${not #lists.isEmpty(cartItems)}" class="grid gap-8 lg:grid-cols-[2fr_1fr]">
+      <div class="rounded-3xl bg-white p-6 shadow-lg">
+        <h2 class="text-2xl font-semibold mb-6">Order details</h2>
+        <div class="space-y-6">
+          <div th:each="item : ${cartItems}" class="flex items-center gap-4 rounded-3xl border border-gray-200 p-4">
+            <img th:src="${item.product.image}" alt="" class="h-24 w-24 rounded-3xl object-cover" />
+            <div>
+              <p class="font-semibold" th:text="${item.product.name}"></p>
+              <p class="text-sm text-gray-500" th:text="${item.product.description}"></p>
+              <p class="text-sm text-gray-700 mt-2">Qty <span th:text="${item.quantity}"></span></p>
+            </div>
+            <div class="ml-auto text-right">
+              <p class="text-lg font-semibold">₹<span th:text="${item.total}"></span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-3xl bg-white p-6 shadow-lg">
+        <p class="text-sm text-gray-500">Order total</p>
+        <p class="text-4xl font-bold mt-2">₹<span th:text="${cartTotal}"></span></p>
+        <form action="/order/confirm" method="post" class="mt-8">
+          <button type="submit" class="w-full rounded-3xl bg-purple-600 px-5 py-4 text-white text-lg font-semibold hover:bg-purple-700 transition">Confirm Order</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

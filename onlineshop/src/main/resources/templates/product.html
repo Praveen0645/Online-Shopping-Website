@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="${product.name} + ' | MyShop'">Product</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 min-h-screen">
+  <div class="max-w-6xl mx-auto p-6">
+    <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between mb-8">
+      <div>
+        <a href="/home" class="text-sm text-purple-600 hover:underline">← Back to shop</a>
+        <h1 class="text-4xl font-bold mt-4" th:text="${product.name}"></h1>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="/cart" class="rounded-full bg-white px-5 py-3 shadow">View Cart</a>
+        <a href="/orders" class="rounded-full bg-purple-600 px-5 py-3 text-white">Order History</a>
+      </div>
+    </div>
+
+    <div class="grid gap-10 lg:grid-cols-2">
+      <div class="rounded-3xl bg-white p-6 shadow-lg">
+        <img th:src="${product.image}" alt="Product image" class="w-full rounded-3xl object-cover h-96" />
+      </div>
+      <div class="rounded-3xl bg-white p-8 shadow-lg">
+        <p class="text-sm text-purple-600 font-semibold mb-3">Product Description</p>
+        <p class="text-gray-600 mb-6" th:text="${product.description}"></p>
+        <div class="flex items-center gap-4 mb-6">
+          <span class="text-3xl font-bold text-slate-900">₹<span th:text="${product.price}"></span></span>
+          <span class="rounded-full bg-purple-100 text-purple-700 px-4 py-2 text-sm">Fast Delivery</span>
+        </div>
+        <button type="button" th:onclick="'addToCart(' + ${product.id} + ')'" class="w-full rounded-3xl bg-purple-600 py-3 text-white text-lg font-semibold hover:bg-purple-700 transition">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function addToCart(id) {
+      fetch('/cart/add/' + id)
+        .then(response => response.text())
+        .then(() => alert('Product added to cart.'))
+        .catch(() => alert('Could not add product to cart.'));
+    }
+  </script>
+</body>
+</html>
